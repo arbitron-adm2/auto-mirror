@@ -1,0 +1,25 @@
+services:
+  auto-mirror:
+    build: .
+    container_name: auto-mirror
+    restart: unless-stopped
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=1
+
+    env_file:
+      - .env
+    environment:
+      PROXYCHAINS_ENABLED: "${PROXYCHAINS_ENABLED:-0}"
+      OUTBOUND_PROXY_URL: "${OUTBOUND_PROXY_URL:-}"
+
+    volumes:
+      - ./data:/app/data
+      - ./sessions:/app/sessions
+      - ./logs:/app/logs
+
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge

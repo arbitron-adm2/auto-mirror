@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-mirror"
+version = "2.0.0"
+description = "CLI tool for Telegram chat, channel, and forum cloning, history backfill, and live mirroring"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "arbitron-adm2" }]
+requires-python = ">=3.10"
+keywords = ["telegram", "telethon", "cli", "mirror", "backfill", "forum"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Framework :: AsyncIO",
+]
+
+dependencies = [
+    "telethon>=1.34.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/arbitron-adm2/auto-mirror"
+"Bug Tracker" = "https://github.com/arbitron-adm2/auto-mirror/issues"
+
+[project.scripts]
+auto-mirror = "auto_mirror.__main__:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"

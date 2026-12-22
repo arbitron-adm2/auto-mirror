@@ -1,0 +1,28 @@
+# Docker
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env
+.env
+
+# Не исключаем data/sessions/logs - они нужны для docker volumes
+# Но исключаем их содержимое
+data/*
+!data/.gitkeep
+sessions/*
+!sessions/.gitkeep
+logs/*
+!logs/.gitkeep
